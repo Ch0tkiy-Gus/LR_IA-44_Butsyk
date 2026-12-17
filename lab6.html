@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР №6 — DOM, Події, Об'єкт події</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab6-section {
+            margin: 24px 0;
+            padding: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        #box {
+            width: 60px;
+            height: 60px;
+            border: 2px dashed red;
+            margin: 12px 0;
+            transition: width 0.2s, height 0.2s;
+        }
+        #boxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+            align-items: flex-end;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 320px;
+        }
+        .login-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-weight: 600;
+        }
+        .login-form input, #controls input, .swap-row input {
+            padding: 8px 10px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+        }
+        .swap-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .widget {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Лабораторна робота №6 (Варіант 2: завдання 2, 4, 6, 7, 8, 9, 10)</h1>
+        <p class="subtitle">Відкрий консоль (F12 → Console) для перевірки завдань 7 і 8.</p>
+
+        <div class="buttons-grid" style="margin-bottom: 16px;">
+            <button onclick="location.href='index.html'" style="background-color: #475569;">← Назад до ЛР №4</button>
+            <button onclick="location.href='lab5.html'" style="background-color: #16a34a;">← Перейти до ЛР №5</button>
+        </div>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 2 (SWAP ME)</h2>
+            <div class="swap-row">
+                <button type="button" id="swap-btn">SWAP ME</button>
+                <input type="text" id="left-swap-input" value="???">
+                <input type="text" id="right-swap-input" value="!!!">
+            </div>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 4 (Зменшити / Збільшити)</h2>
+            <div id="box"></div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="decrease-btn">Зменшити</button>
+                <button type="button" id="increase-btn">Збільшити</button>
+            </div>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 6 (Подвоїти)</h2>
+            <ul class="list" style="margin: 10px 0 14px 20px;">
+                <li class="listItem">1</li>
+                <li class="listItem">4</li>
+                <li class="listItem">8</li>
+                <li class="listItem">16</li>
+                <li class="listItem">20</li>
+                <li class="listItem">30</li>
+            </ul>
+            <button type="button" id="double-btn">Подвоїти</button>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 7 (ul#categories)</h2>
+            <ul id="categories" style="margin: 10px 0 14px 20px;">
+                <li class="item">
+                    <h3>Animals</h3>
+                    <h2 style="display:none;">Animals</h2>
+                    <ul style="margin-left: 18px;">
+                        <li>Cat</li>
+                        <li>Hamster</li>
+                        <li>Horse</li>
+                        <li>Parrot</li>
+                    </ul>
+                </li>
+                <li class="item">
+                    <h3>Products</h3>
+                    <h2 style="display:none;">Products</h2>
+                    <ul style="margin-left: 18px;">
+                        <li>Bread</li>
+                        <li>Prasley</li>
+                        <li>Cheese</li>
+                    </ul>
+                </li>
+                <li class="item">
+                    <h3>Technologies</h3>
+                    <h2 style="display:none;">Technologies</h2>
+                    <ul style="margin-left: 18px;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                        <li>Node.js</li>
+                    </ul>
+                </li>
+            </ul>
+            <button type="button" id="run-task7-btn">Вивести категорії в Console</button>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 8 (form.login-form)</h2>
+            <form class="login-form">
+                <label>
+                    Email
+                    <input type="email" name="email" />
+                </label>
+                <label>
+                    Password
+                    <input type="password" name="password" />
+                </label>
+                <button type="submit">Log in</button>
+            </form>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 9 (Change color)</h2>
+            <div class="widget">
+                <p>Background color: <span class="color">-</span></p>
+                <button type="button" class="change-color">Change color</button>
+            </div>
+        </section>
+
+        <section class="lab6-section">
+            <h2>ЗАВДАННЯ 10 (Create / Destroy)</h2>
+            <div id="controls" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="number" min="1" max="100" step="1" placeholder="1-100" />
+                <button type="button" data-create>Create</button>
+                <button type="button" data-destroy>Destroy</button>
+            </div>
+            <div id="boxes"></div>
+        </section>
+    </div>
+
+    <script src="js/lesson-6.js"></script>
+</body>
+</html>

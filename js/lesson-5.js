@@ -268,3 +268,4 @@ function runSubtopic8() {
     const allSubjects = studentsSubjects.flatMap(s => s.subjects);
     console.log("Усі навчальні дисципліни:", allSubjects);
 }
+
